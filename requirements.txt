@@ -1,0 +1,8 @@
+﻿cython
+numpy
+matplotlib
+os
+sys
+scipy
+
+
