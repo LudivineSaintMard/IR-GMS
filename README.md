@@ -73,6 +73,7 @@ pip install -r recquirement.txt
 
 Then execute the cython file in the METHODS repertory
 ```sh
+cd Methods
 python setup.py build_ext --inplace
 ```
 

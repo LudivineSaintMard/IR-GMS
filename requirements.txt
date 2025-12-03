@@ -1,8 +1,6 @@
 ﻿cython
 numpy
 matplotlib
-os
-sys
 scipy
-
-
+setuptools
+pyqt6

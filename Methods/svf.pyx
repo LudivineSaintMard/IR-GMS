@@ -121,59 +121,59 @@ cdef class Slip_Velocity_Function_c:
 
 
 
-
+#
 ## WITH N_SAMPLE
-#    @cython.boundscheck(False)  # Deactivate bounds checking
-#    @cython.wraparound(False)   # Deactivate negative indexing.
-#    cdef double[:] SVF_corrected(self,double time_delay_ij,double[:] SVF) nogil:
-#        cdef int dt,k,i
-#        self.SVF_calc(time_delay_ij)
-#
-#        for k in range(self.n_sum_k):
-#            for dt in range(0,self.len_time):#prange(0,self.len_time,num_threads=self.n_jobs,nogil=True):
-#
-#                    if dt==0:
-#                        if self.time[dt]==time_delay_ij+self.time_delay_k[k]:
-#                           break
-#                    elif self.time[dt-1]<time_delay_ij+self.time_delay_k[k]<=self.time[dt]:
-#                        break
-#            for i in range(dt,self.nsample+dt):
-#                SVF[dt]+=self.SVF_k[k]
-#
-#
-#        SVF=self.correct_null(SVF)
-#        return  SVF
-    
-    
-#     WITHOUT N_SAMPLE
     @cython.boundscheck(False)  # Deactivate bounds checking
     @cython.wraparound(False)   # Deactivate negative indexing.
     cdef double[:] SVF_corrected(self,double time_delay_ij,double[:] SVF) nogil:
         cdef int dt,k,i
         self.SVF_calc(time_delay_ij)
 
-        for dt in range(0,self.len_time):#prange(0,self.len_time,num_threads=self.n_jobs,nogil=True):
-            if self.time[dt]<=self.max_tij+self.max_tk:
-                SVF[dt]=self.SVF_delta_exp(dt,time_delay_ij)
-                for k in range(self.n_sum_k):
+        for k in range(self.n_sum_k):
+            for dt in range(0,self.len_time):#prange(0,self.len_time,num_threads=self.n_jobs,nogil=True):
+
                     if dt==0:
                         if self.time[dt]==time_delay_ij+self.time_delay_k[k]:
-                            SVF[dt]+=self.SVF_k[k]
+                           break
                     elif self.time[dt-1]<time_delay_ij+self.time_delay_k[k]<=self.time[dt]:
-                        SVF[dt]+=self.SVF_k[k]
-            else:
-                break
+                        break
+            for i in range(dt,self.nsample+dt):
+                SVF[dt]+=self.SVF_k[k]
+
 
         SVF=self.correct_null(SVF)
         return  SVF
-    
-    
-    
-    
-    
-    
-    
-    
+
+
+##     WITHOUT N_SAMPLE
+#    @cython.boundscheck(False)  # Deactivate bounds checking
+#    @cython.wraparound(False)   # Deactivate negative indexing.
+#    cdef double[:] SVF_corrected(self,double time_delay_ij,double[:] SVF) nogil:
+#        cdef int dt,k,i
+#        self.SVF_calc(time_delay_ij)
+#
+#        for dt in range(0,self.len_time):#prange(0,self.len_time,num_threads=self.n_jobs,nogil=True):
+#            if self.time[dt]<=self.max_tij+self.max_tk:
+#                SVF[dt]=self.SVF_delta_exp(dt,time_delay_ij)
+#                for k in range(self.n_sum_k):
+#                    if dt==0:
+#                        if self.time[dt]==time_delay_ij+self.time_delay_k[k]:
+#                            SVF[dt]+=self.SVF_k[k]
+#                    elif self.time[dt-1]<time_delay_ij+self.time_delay_k[k]<=self.time[dt]:
+#                        SVF[dt]+=self.SVF_k[k]
+#            else:
+#                break
+#
+#        SVF=self.correct_null(SVF)
+#        return  SVF
+
+
+
+
+
+
+
+
     @cython.boundscheck(False)  # Deactivate bounds checking
     @cython.wraparound(False)   # Deactivate negative indexing.
 
